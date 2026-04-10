@@ -1,0 +1,69 @@
+{% extends 'cursos/base.html' %}
+{% block content %}
+
+<div class="container mt-4">
+
+    <!-- HEADER -->
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h2>📚 Lista de Cursos</h2>
+        <a href="{% url 'crear_curso' %}" class="btn btn-primary">
+            ➕ Nuevo Curso
+        </a>
+    </div>
+
+    <div class="card shadow">
+        <div class="card-body">
+
+            <table class="table table-hover table-bordered align-middle text-center">
+
+                <thead class="table-dark">
+                    <tr>
+                        <th>ID</th>
+                        <th>Nombre</th>
+                        <th>Duración</th>
+                        <th>Nivel</th>
+                        <th>Instructor</th>
+                        <th>Especialidad</th>
+                        <th>Acciones</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+                    {% for c in cursos %}
+                    <tr>
+                        <td>{{ c.id }}</td>
+                        <td class="fw-bold">{{ c.nombre }}</td>
+                        <td>{{ c.duracion }} hrs</td>
+                        <td>
+                            <span class="badge bg-info text-dark">
+                                {{ c.nivel }}
+                            </span>
+                        </td>
+                        <td>{{ c.instructor.nombre }}</td>
+                        <td>{{ c.instructor.especialidad }}</td>
+
+                        <td>
+                            <a href="{% url 'editar_curso' c.id %}" class="btn btn-warning btn-sm">
+                                ✏️
+                            </a>
+                            <a href="{% url 'eliminar_curso' c.id %}" class="btn btn-danger btn-sm">
+                                🗑️
+                            </a>
+                        </td>
+                    </tr>
+
+                    {% empty %}
+                    <tr>
+                        <td colspan="7">No hay cursos registrados</td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+
+            </table>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}

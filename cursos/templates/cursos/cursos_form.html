@@ -1,0 +1,78 @@
+{% extends 'cursos/base.html' %}
+
+{% block content %}
+
+<div class="container mt-4">
+
+    <div class="card shadow-lg">
+        <div class="card-header bg-primary text-white">
+            <h4 class="mb-0">📚 Formulario de Curso</h4>
+        </div>
+
+        <div class="card-body">
+
+            <form method="POST">
+                {% csrf_token %}
+
+                <!-- ERRORES GENERALES -->
+                {% if form.errors %}
+                <div class="alert alert-danger">
+                    ⚠️ Por favor corrige los errores del formulario
+                </div>
+                {% endif %}
+
+                <!-- NOMBRE -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Nombre del Curso</label>
+                    {{ form.nombre }}
+                    <div class="text-danger small">
+                        {{ form.nombre.errors }}
+                    </div>
+                </div>
+
+                <!-- DURACIÓN -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Duración (horas)</label>
+                    {{ form.duracion }}
+                    <div class="text-danger small">
+                        {{ form.duracion.errors }}
+                    </div>
+                </div>
+
+                <!-- NIVEL -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Nivel</label>
+                    {{ form.nivel }}
+                    <div class="text-danger small">
+                        {{ form.nivel.errors }}
+                    </div>
+                </div>
+
+                <!-- INSTRUCTOR -->
+                <div class="mb-3">
+                    <label class="form-label fw-bold">Instructor</label>
+                    {{ form.instructor }}
+                    <div class="text-danger small">
+                        {{ form.instructor.errors }}
+                    </div>
+                </div>
+
+                <!-- BOTONES -->
+                <div class="d-flex justify-content-between mt-4">
+                    <a href="{% url 'lista_cursos' %}" class="btn btn-secondary">
+                        ⬅️ Volver
+                    </a>
+
+                    <button type="submit" class="btn btn-success">
+                        💾 Guardar Curso
+                    </button>
+                </div>
+
+            </form>
+
+        </div>
+    </div>
+
+</div>
+
+{% endblock %}
