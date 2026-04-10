@@ -30,4 +30,12 @@
 
 4. Creacion del entorno virtual y instalacion de django 
 
-![REAMDE Y GITIGNORE](docs/EntornoVirtual.png)
+![ENTORNO VIRTUAL](docs/EntornoVirtual.png)
+
+5. Creacion de la base del proyecto .config y la app llamada cursos , con el registro de la app en django.
+
+![BASEPROYECTO](docs/BASEPROYECTO.png)
+
+6. Inicializacion del proyecto .
+
+![RUNSERVER](docs/RUNSERVER.png)
