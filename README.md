@@ -1,8 +1,11 @@
-# RONY JHOSTIN QUINTANA LLANQUE
 
-## DESCRIPCION DEL PROYECTO
 
-“He desarrollado una aplicación web en Django llamada Gestor de Cursos , la cual permite administrar cursos e instructores. Cada curso está relacionado con un instructor, cumpliendo una relación uno a muchos."
+# DESCRIPCION DEL PROYECTO
+
+Este proyecto consiste en el desarrollo de una aplicación web utilizando Django, cuyo objetivo es gestionar cursos e instructores.
+
+El sistema permite realizar operaciones CRUD (Crear, Leer, Actualizar y Eliminar) tanto para los cursos como para los instructores, además de establecer una relación entre ambas entidades, donde cada curso está asignado a un instructor.
+
 
 ## 🛠️ Tecnologías utilizadas
 
@@ -15,16 +18,23 @@
 
 ## Pasos de instalacion y ejecucion
 
-1. Verificacion de los componentes que vamos a necesitar los cuales son pyhton y git.
+1. Verificación del entorno de desarrollo
+
+Se valida la disponibilidad de las herramientas necesarias en el sistema:
 
 ![Verificacion](docs/VERIFICACION.png)
 
-2. Creacion de la carpeta que vamos a realizar con inicializando el repositoria web github y con las utilidades con el comando "git init"
+2. Inicialización del repositorio
+
+Se crea el directorio del proyecto y se inicializa el control de versiones:
 
 ![INICIO DEL PROYECTO](docs/CREACIONDELPROYECTO(1).png)
 
-3. Creacion de componentes importantes . 
-   README.md , .gitignore - Este ultimo para no subir o evidenciar cosas importantes.
+3. Configuración de archivos base
+
+   README.md → Documentación técnica del proyecto
+
+   .gitignore → Exclusión de archivos no versionables (entorno virtual, caché, etc.)
 
 ![REAMDE Y GITIGNORE](docs/README%20Y%20GITIGNORE.png)
 
@@ -32,10 +42,33 @@
 
 ![ENTORNO VIRTUAL](docs/EntornoVirtual.png)
 
-5. Creacion de la base del proyecto .config y la app llamada cursos , con el registro de la app en django.
+5. Estructuración del proyecto Django
+
+    django-admin startproject config 
+
+    python manage.py startapp cursos
 
 ![BASEPROYECTO](docs/BASEPROYECTO.png)
 
-6. Inicializacion del proyecto .
+6. Inicializacion del proyecto 
+   
+   python manage.py runserver
 
-![RUNSERVER](docs/RUNSERVER.png)
+## 🖼️ Capturas de pantalla de la app funcionando
+
+### 📌 Lista de cursos
+![Lista de cursos](docs/ListaCurso.png)
+
+### 📌 Registro de curso
+![Registro de curso](docs/FormularioCurso.png)
+
+### 📌 Lista de instructores
+![Lista de instructores](docs/ListaIntructores.png)
+
+### 📌 Formulario de instructor
+![Formulario instructor](docs/FormularioIns.png)
+
+
+# AUTOR
+
+## RONY JHOSTIN QUINTANA LLANQUE
